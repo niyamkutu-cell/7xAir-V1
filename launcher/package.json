@@ -1,0 +1,39 @@
+{
+  "name": "7xair-client-launcher",
+  "version": "2.4.0",
+  "description": "7xair Client Desktop Launcher — Monochrome Glass Gel UI with Modrinth & Auto-Inject",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "dist:win": "vite build && electron-builder --win nsis --x64",
+    "dist:dir": "vite build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.7xair.client.launcher",
+    "productName": "7xair Client",
+    "directories": { "output": "release" },
+    "extraResources": [
+      { "from": "resources/bundled-mods", "to": "bundled-mods" }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "7xair-Client-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

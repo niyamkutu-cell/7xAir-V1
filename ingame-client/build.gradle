@@ -1,0 +1,44 @@
+plugins {
+    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'maven-publish'
+}
+
+group = 'com.sevenxair.client'
+version = '2.4.0'
+
+def targetMc = project.findProperty('mc_version') ?: '1.21.11'
+
+base {
+    archivesName = "7xair-ingame-${targetMc}"
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${targetMc}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.16.10"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.118.0+${targetMc}"
+    implementation 'com.google.code.gson:gson:2.11.0'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.register('buildAllVersions') {
+    group = '7xair'
+    description = 'Builds 7xair In-Game Client for both 1.21.11 and 26.2'
+    doLast {
+        ['1.21.11', '26.2'].each { ver ->
+            exec {
+                commandLine './gradlew', 'build', "-Pmc_version=${ver}"
+            }
+        }
+    }
+}

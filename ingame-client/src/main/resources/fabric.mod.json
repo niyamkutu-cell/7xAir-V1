@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "sevenxair",
+  "version": "2.4.0",
+  "name": "7xair Client",
+  "description": "Monochrome Glass Gel utility client with GPU 120 FPS recorder, montage editor, synced lyrics player, rendering optimizer, and Gemini AI bridge.",
+  "authors": ["7xair"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.sevenxair.client.SevenXairClient"]
+  },
+  "mixins": ["sevenxair.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": [">=1.21.11", "<=26.2.x"],
+    "java": ">=21"
+  }
+}
